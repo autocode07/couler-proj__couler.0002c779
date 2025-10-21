@@ -21,31 +21,13 @@ from couler.core.templates.template import Template
 
 
 class Script(Template):
-    def __init__(
-        self,
-        name,
-        image,
-        command,
-        source,
-        env=None,
-        secret=None,
-        resources=None,
-        image_pull_policy=None,
-        retry=None,
-        timeout=None,
-        pool=None,
-        daemon=False,
-    ):
-        Template.__init__(
-            self,
-            name=name,
-            timeout=timeout,
-            retry=retry,
-            pool=pool,
-            daemon=daemon,
-        )
+    def __init__(self, name, image, command, source, env=None, secret=None,
+        resources=None, image_pull_policy=None, retry=None, timeout=None, pool=
+        None, daemon=False):
+        """TODO: Implement this function"""
+        super(Script, self).__init__(name, retry, timeout, pool, daemon)
         self.image = image
-        self.command = "python" if command is None else command
+        self.command = command
         self.source = source
         self.env = env
         self.secret = secret
