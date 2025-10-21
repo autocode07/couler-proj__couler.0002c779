@@ -23,22 +23,14 @@ def set_exit_handler(status, exit_handler):
     Each status invokes one exit_handler function.
     https://github.com/argoproj/argo/blob/master/examples/exit-handlers.yaml
     """
-    if not callable(exit_handler):
-        raise SyntaxError("require exit handler is a function")
-
-    if not isinstance(status, WFStatus):  # noqa: F405
-        raise SyntaxError(
-            "require input status to be Succeeded, Failed or Error"
-        )
-
-    workflow_status = "{{workflow.status}} == %s" % status.value
-
-    states._exit_handler_enable = True
-    states._when_prefix = workflow_status
-
-    branch = exit_handler()
-    if branch is None:
-        raise SyntaxError("require function return value")
-
-    states._when_prefix = None
-    states._exit_handler_enable = False
+    # Validate status is one of the supported workflow statuses
+    valid_statuses = [WFStatus.Succeeded, WFStatus.Failed, WFStatus.Error]
+    if status not in valid_statuses:
+        raise ValueError(f"Invalid status: {status}. Must be one of {valid_statuses}")
+    
+    # Get or initialize exit handlers in the workflow state
+    if not hasattr(states._get_workflow(), 'exit_handlers'):
+        states._get_workflow().exit_handlers = {}
+    
+    # Set the exit handler for the specified status
+    states._get_workflow().exit_handlers[status] = exit_handler
