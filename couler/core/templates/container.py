@@ -22,7 +22,7 @@ from couler.core.templates.secret import Secret
 from couler.core.templates.template import Template
 
 
-class Container(Template):
+class Container():
     def __init__(
         self,
         name,
