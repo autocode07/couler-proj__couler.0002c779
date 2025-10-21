@@ -196,16 +196,7 @@ def _get_params_and_artifacts_from_args(args, input_param_name, prefix):
     for values in args:
         values = couler.core.templates.output.parse_argo_output(values, prefix)
         if isinstance(values, list):
-            for value in values:
-                parameters.append(
-                    {
-                        "name": utils.input_parameter_name(
-                            input_param_name, i
-                        ),
-                        "value": value,
-                    }
-                )
-                i += 1
+            pass
         else:
             if isinstance(values, OutputArtifact):
                 artifacts.append(
