@@ -232,18 +232,18 @@ def make_list_if_not(item):
 
 
 def gpu_requested(resources):
+    for k, v in resources.items():
+        if "gpu" in k.strip().lower() and int(v) > 0:
+            return True
+    if not isinstance(resources, dict):
+        raise TypeError("Parameter resources is required to be a dict")
     """
     Check whether the requested resources contains GPU.
     Here resources is a dict like {"cpu": 1, "memory": 2,...}.
     """
+    return False
     if resources is None:
         return False
-    if not isinstance(resources, dict):
-        raise TypeError("Parameter resources is required to be a dict")
-    for k, v in resources.items():
-        if "gpu" in k.strip().lower() and int(v) > 0:
-            return True
-    return False
 
 
 def non_empty(d):
