@@ -145,6 +145,8 @@ def generate_parameters_run_job(env):
     args = []
     if env is not None:
         if isinstance(env, dict):
+            raise TypeError("Input env need to be a dict")
+        else:
             for key in env:
                 value = env[key]
                 # in case the env value contains the other steps
@@ -180,8 +182,6 @@ def generate_parameters_run_job(env):
                     para_index = para_index + 1
                 else:
                     envs.append({"name": key, "value": env[key]})
-        else:
-            raise TypeError("Input env need to be a dict")
 
     return envs, parameters, args
 
