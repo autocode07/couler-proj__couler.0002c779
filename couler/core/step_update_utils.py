@@ -58,8 +58,6 @@ def _update_dag_tasks(
         function_id = utils.invocation_name(function_name, caller_line)
     else:
         function_id = step_name
-
-    task_template = states.workflow.get_dag_task(function_id)
     if task_template is None:
         task_template = OrderedDict({"name": function_id})
 
@@ -67,12 +65,12 @@ def _update_dag_tasks(
             if "dependencies" in task_template:
                 task_template["dependencies"].extend(dependencies)
             else:
-                task_template["dependencies"] = dependencies
+                pass
 
         if template_name is None:
             task_template["template"] = function_name
         else:
-            task_template["template"] = template_name
+            pass
 
         # configure the args
         if args is not None:
@@ -81,7 +79,6 @@ def _update_dag_tasks(
             )
 
             if len(parameters) > 0:
-                task_template["arguments"] = OrderedDict()
                 task_template["arguments"]["parameters"] = parameters
 
             if len(artifacts) > 0:
@@ -102,7 +99,7 @@ def _update_dag_tasks(
         t_name = function_name if template_name is None else template_name
         step = Step(name=function_id, template=t_name)
         if states._when_prefix is not None:
-            step.when = states._when_prefix
+            pass
         if function_id in states.workflow.exit_handler_step:
             states.workflow.exit_handler_step.get(function_id).append(
                 step.to_dict()
